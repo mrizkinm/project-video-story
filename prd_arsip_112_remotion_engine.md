@@ -4,7 +4,7 @@
 
 | Metadata | Detail |
 | :--- | :--- |
-| **Versi Dokumen** | 2.0.0 (Final Architecture) |
+| **Versi Dokumen** | 2.1.0 (Implemented Engine + 2D Flat Character Rigs & Audio Pipeline) |
 | **Target Platform** | YouTube Shorts, TikTok, Instagram Reels (Vertical 9:16) |
 | **Tech Stack Utama** | Remotion v4+, React 18+, TypeScript, Tailwind CSS, `@remotion/media-utils` |
 | **Arsitektur Produksi** | **Shared Engine + Isolated Episode Bundles** (`config.json` + aset per folder episode via `--props`) |
@@ -48,8 +48,8 @@ Sistem ini dirancang sebagai **mesin render video modular berbasis JSON**. Selur
   * `NARRATOR` (Narasi Utama): `#F8FAFC` (Slate White)
 
 ### 3.2. Tipografi
-* **HUD, Koordinat & Label Teknis:** `JetBrains Mono` / `Roboto Mono` (Monospace, uppercase, *letter-spacing* lebar).
-* **Kinetic Subtitles & Judul Kartu:** `Inter` / `Montserrat` (ExtraBold / Black, kontras tinggi dengan *drop-shadow* hitam pekat).
+* **HUD, Koordinat & Label Teknis:** `JetBrains Mono` (jam, koordinat, sinyal) & `Chakra Petch` (judul kasus, header terminal, kartu taktis).
+* **Kinetic Subtitles:** `Inter` / `Montserrat` (Black `900`, uppercase, kontras tinggi dengan *Evidence Highlight* blok solid).
 
 ---
 
@@ -68,13 +68,14 @@ arsip-112-engine/
 │   └── episodes/                         # Folder mandiri per episode (bisa di-regenerate)
 │       ├── ep-001/
 │       │   ├── config.json               # Skrip, urutan scene, dan metadata EP 001
-│       │   ├── vo.mp3                    # Audio Voice-Over EP 001
-│       │   └── assets/                   # (Opsional) Ilustrasi SVG khusus EP 001
-│       └── ep-002/
-│           ├── config.json
-│           ├── vo.mp3
-│           └── assets/
-│               └── cctv-highway.svg
+│       │   └── vo.mp3                    # Audio Voice-Over EP 001
+│       ├── ep-002/ ... ep-005/           # Episode lanjutan (Kasus #001 Part 2 s/d Finale)
+├── docs/
+│   └── kasus_001_story_bible.md          # Story Bible Kasus #001 & format seri episodik
+├── scripts/
+│   ├── generate-sfx.mjs                  # Generator SFX starter pack sintetis (MP3)
+│   ├── generate-vo-edge.mjs              # Generator VO Edge-TTS (gratis) + sinkronisasi config.json
+│   └── generate-vo.mjs                   # Generator VO Gemini TTS (membutuhkan GEMINI_API_KEY)
 ├── src/
 │   ├── types/
 │   │   └── episode.ts                    # Definisi interface TypeScript
@@ -83,22 +84,29 @@ arsip-112-engine/
 │   ├── components/
 │   │   ├── background/
 │   │   │   └── TacticalGridBg.tsx        # Latar belakang grid + efek scanline
+│   │   ├── characters/
+│   │   │   ├── ArsipCharacter.tsx        # Rig 2D Flat modular (bernapas, kedip, jalan, bicara)
+│   │   │   ├── OperatorRig.tsx           # Raka (Operator #07 di konsol 112)
+│   │   │   ├── CallerRig.tsx             # Sari / Saksi di ruangan gelap + bayangan pintu
+│   │   │   ├── DispatchRig.tsx           # Sersan Bima + 2 anggota tim patroli berseragam beda
+│   │   │   └── ThreatRig.tsx             # Sosok Anomali berjubah + lengan menjangkau pintu
 │   │   ├── hud/
-│   │   │   └── HudHeader.tsx             # Bar status atas (REC, Kasus, Jam, Sinyal)
+│   │   │   └── HudHeader.tsx             # Bar status atas (REC / PLAYBACK, Kasus, Jam, Sinyal)
 │   │   ├── stage/
-│   │   │   ├── TacticalStage.tsx         # Router visual berdasarkan visualType
+│   │   │   ├── TacticalStage.tsx         # Router visual + transisi FEED_SWITCH 4 frame
+│   │   │   ├── CharacterActionStage.tsx  # Stage karakter 2D Flat + PIP OP-07 + Mini-HUD strip
 │   │   │   ├── HookCard.tsx              # Kartu pembuka angka/jam besar
-│   │   │   ├── AudioWaveform.tsx         # Gelombang suara audio-reactive
+│   │   │   ├── AudioWaveform.tsx         # Gelombang suara audio-reactive + fallback SIM_WAVE
 │   │   │   ├── CityMapRadar.tsx          # Peta vektor jalanan & rute unit patroli
 │   │   │   ├── FloorplanView.tsx         # Denah ruangan 2D & deteksi posisi
 │   │   │   ├── LessonCard.tsx            # Kartu prinsip psikologi/keamanan
 │   │   │   ├── CustomSvgStage.tsx        # Renderer aset SVG unik per episode
 │   │   │   └── CliffhangerCode.tsx       # Layar penutup & dekripsi kode arsip
 │   │   ├── overlays/
-│   │   │   ├── KineticSubtitle.tsx       # Subtitle dinamis 3-4 kata per tampilan
+│   │   │   ├── KineticSubtitle.tsx       # Subtitle dinamis 3-4 kata + blok Evidence Highlight
 │   │   │   └── DialogTerminal.tsx        # Kotak transkrip dialog bawah
 │   │   └── audio/
-│   │       └── AudioController.tsx       # Manajemen BGM, VO, dan pemicu SFX
+│   │       └── AudioController.tsx       # Manajemen BGM, VO, dan pemicu SFX aman (getStaticFiles)
 │   ├── compositions/
 │   │   └── EpisodeComposition.tsx        # Komposisi utama penggabung semua layer
 │   ├── Root.tsx                          # Registrasi komposisi + calculateMetadata
@@ -123,7 +131,20 @@ export type VisualType =
   | 'FLOORPLAN'
   | 'LESSON_CARD'
   | 'CUSTOM_SVG'
-  | 'CLIFFHANGER_CODE';
+  | 'CLIFFHANGER_CODE'
+  | 'CHARACTER_ACTION';
+
+export type CharacterId = 'OPERATOR' | 'CALLER' | 'DISPATCH' | 'THREAT';
+
+export type CharacterActionState =
+  | 'IDLE'
+  | 'PANIC'
+  | 'SPEAKING'
+  | 'TYPING'
+  | 'APPROACHING'
+  | 'PATROL';
+
+export type MiniHudType = 'NONE' | 'WAVEFORM' | 'RADAR' | 'FLOORPLAN';
 
 export type SfxType =
   | 'PHONE_RING'
@@ -144,6 +165,9 @@ export interface VisualPayload {
   mapRouteActive?: boolean;
   customSvgPath?: string; // Path relatif dari public/, misal: "episodes/ep-002/assets/cctv.svg"
   svgAnimationMode?: 'PULSE' | 'SCAN' | 'ZOOM_IN';
+  character?: CharacterId;
+  actionState?: CharacterActionState;
+  miniHud?: MiniHudType;
 }
 
 export interface SceneItem {
@@ -160,16 +184,18 @@ export interface SceneItem {
   sfx?: SfxType;
 }
 
-export interface EpisodeData {
+export type EpisodeData = {
   episodeId: string;
   caseNumber: string;
   locationName: string;
   startTimeClock: string; // Format "HH:MM"
+  hudMode?: 'LIVE' | 'PLAYBACK'; // Mode PLAYBACK untuk adegan kilas balik/arsip
+  archiveDateLabel?: string;     // Contoh: "14 NOV 2021"
   episodeThemeColor?: string; // Opsional, default "#38BDF8"
   audioTrackUrl: string; // Path relatif dari public/, misal: "episodes/ep-001/vo.mp3"
   bgmTrackUrl: string;   // Default: "sfx/dark-ambient-drone.mp3"
   scenes: SceneItem[];
-}
+};
 ```
 
 ---
@@ -187,27 +213,29 @@ export interface EpisodeData {
 
 ### 6.3. `<HudHeader />`
 * Posisi: `top: 160px`, padding horizontal `64px`.
-* **Kiri:** Indikator `● REC` merah berkedip setiap 15 frame + `ARSIP 112 • {caseNumber}`.
-* **Sub-bar:** Nama lokasi (`{locationName}`).
+* **Kiri:** Indikator `● REC` merah berkedip setiap 15 frame (atau badge amber `▶ PLAYBACK` jika `hudMode: "PLAYBACK"`) + `ARSIP 112 • {caseNumber}`.
+* **Sub-bar:** Nama lokasi (`LOC // {locationName}`, atau `{archiveDateLabel} • {locationName}` pada mode `PLAYBACK`).
 * **Kanan:** Jam digital simulasi yang bertambah sesuai progres detik video dari `startTimeClock` + indikator bar sinyal 4 tingkat (`STRONG`, `WEAK`, `CRITICAL`).
 
 ### 6.4. `<TacticalStage />` (Area Kanvas Tengah: `top: 320px` s/d `1150px`)
-Merender blok visual berdasarkan `scene.visualType` (urutan dan kombinasi bebas per episode) dengan transisi masuk `spring({ fps, frame: localFrame, config: { damping: 14 } })`:
+Merender blok visual berdasarkan `scene.visualType` (urutan dan kombinasi bebas per episode) dengan transisi masuk `spring({ fps, frame: localFrame, config: { damping: 14 } })` serta efek kilatan **`FEED_SWITCH`** pada 4 frame awal tiap *scene*:
 1. **`HOOK_CARD`:** Teks angka/jam raksasa (`110px` monospace) dengan efek *glitch* ringan 10 frame pertama + *badge* peringatan menyala di bawahnya.
-2. **`WAVEFORM`:** Equalizer 40 batang simetris berbasis `useAudioData` & `visualizeAudio`. Warna mengikuti `SpeakerRole`. Wajib memiliki *fallback* animasi gelombang sinus apabila file audio belum dimuat.
+2. **`WAVEFORM`:** Equalizer 40 batang simetris berbasis `useAudioData` & `visualizeAudio`. Warna mengikuti `SpeakerRole`. Memiliki komponen fallback `SIM_WAVE` apabila file audio belum tersedia.
 3. **`CITY_MAP`:** Peta vektor kota bergaya *dark blueprint* dengan radar berdenyut di titik target dan animasi garis rute putus-putus (`strokeDashoffset`) jika `mapRouteActive: true`.
 4. **`FLOORPLAN`:** Denah arsitektur 2D minimalis yang menampilkan titik kuning (`KORBAN`) dan titik merah (`ANOMALI`) dengan gelombang deteksi akustik.
 5. **`LESSON_CARD`:** Kartu taktis berbingkai ganda aksen Amber (`#FACC15`) berisi `{lessonNumber}`, `{lessonTitle}`, dan `{lessonBody}`.
 6. **`CUSTOM_SVG`:** Memuat aset ilustrasi vektor khusus episode dari `visualPayload.customSvgPath` menggunakan `<Img src={staticFile(customSvgPath)} />` di dalam bingkai monitor taktis, dilengkapi animasi kamera (`ZOOM_IN`, `SCAN`, atau `PULSE`) serta keterangan `{title}` dan `{subtitle}`.
 7. **`CLIFFHANGER_CODE`:** Efek kilatan peringatan merah gelap dengan teks dekripsi karakter acak yang terkunci pada `{codeReveal}` dan `{title}`.
+8. **`CHARACTER_ACTION`:** Menampilkan karakter **2D Flat** bersendi (`OperatorRig`, `CallerRig`, `DispatchRig` bersama 2 anggota tim patroli berseragam berbeda, atau `ThreatRig`) dengan gerakan alami (*breathing*, *blinking*, *walk cycle*, *typing*, *speaking*), jendela PIP `OP-07 // LIVE` saat menyorot feed eksternal, indikator status saluran (`ENCRYPTED_LINE` / `TRACE_ACTIVE` / `UNIT_LINK`), dan strip `Mini-HUD` opsional (`WAVEFORM`, `RADAR`, `FLOORPLAN`) di bawah panggung.
 
 ### 6.5. `<KineticSubtitle />` & `<DialogTerminal />`
-* **`<KineticSubtitle />` (`top: 1180px`):** Memecah `narrationText` menjadi potongan **3–4 kata** yang muncul bergantian secara proporsional sepanjang durasi *scene*. Kata yang ada di `highlightWords` diwarnai kuning (`#FACC15`) atau merah (`#EF4444`) dengan efek *scale-up* ringan.
+* **`<KineticSubtitle />` (`top: 1180px`):** Memecah `narrationText` menjadi potongan **3–4 kata** yang muncul bergantian secara proporsional sepanjang durasi *scene*. Kata yang ada di `highlightWords` ditampilkan dengan gaya **Evidence Highlight** (blok solid kuning `#FACC15` atau merah `#EF4444` dengan teks gelap `#070B14`) serta margin aman agar tidak saling menempel.
 * **`<DialogTerminal />` (`bottom: 300px`):** Kotak transkrip bawah berbingkai kiri `6px` sesuai warna `SpeakerRole`. Hanya tampil jika `dialogBoxText` terisi, dengan efek ketikan cepat (*typewriter*) di 15 frame awal *scene*.
 
 ### 6.6. `<AudioController />`
+* Menggunakan `getStaticFiles()` untuk memastikan aset audio yang belum tersedia tidak menyebabkan error render.
 * Memutar `staticFile(audioTrackUrl)` pada volume `1.0` dan `staticFile(bgmTrackUrl)` secara *loop* pada volume `0.12`.
-* Memicu efek suara (`staticFile(\`sfx/${scene.sfx.toLowerCase()}.mp3\`)`) melalui `<Sequence>` tepat pada `scene.startSec * fps` dengan volume `0.45`.
+* Memicu efek suara melalui `SFX_FILE_MAP` (`staticFile("sfx/phone-ring.mp3")`, dll.) via `<Sequence>` tepat pada `scene.startSec * fps` dengan volume `0.45`.
 
 ---
 
