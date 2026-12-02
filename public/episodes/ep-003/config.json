@@ -1,0 +1,170 @@
+{
+  "episodeId": "ep-003",
+  "caseNumber": "KASUS #001 • PART 3",
+  "locationName": "DERMAGA 9 • GUDANG C-04",
+  "startTimeClock": "01:40",
+  "hudMode": "PLAYBACK",
+  "archiveDateLabel": "14 NOV 2021",
+  "episodeThemeColor": "#F59E0B",
+  "audioTrackUrl": "episodes/ep-003/vo.mp3",
+  "bgmTrackUrl": "sfx/dark-ambient-drone.mp3",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "startSec": 0,
+      "endSec": 4,
+      "speaker": "NARRATOR",
+      "speakerLabel": "ARSIP 112 • 2021",
+      "narrationText": "Lima tahun sebelum kasus Sari, rekaman ini seharusnya tidak pernah ada. Empat belas November dua ribu dua satu, pukul satu empat puluh dini hari.",
+      "highlightWords": ["Lima", "tahun", "rekaman", "tidak", "pernah"],
+      "visualType": "HOOK_CARD",
+      "visualPayload": {
+        "title": "14 NOV 2021",
+        "subtitle": "ARSIP TERSEGEL • TRAGEDI DERMAGA 9",
+        "signalStrength": "WEAK"
+      },
+      "sfx": "PHONE_RING"
+    },
+    {
+      "id": "scene-2",
+      "startSec": 4,
+      "endSec": 12,
+      "speaker": "OPERATOR",
+      "speakerLabel": "RAKA (OPERATOR #07 • 2021)",
+      "narrationText": "Saat itu kamu masih operator baru. Satu panggilan darurat masuk dari petugas kargo pelabuhan bernama Budi, kakak kandung Sari.",
+      "highlightWords": ["operator", "baru", "petugas", "Budi", "kakak"],
+      "dialogBoxText": "\"Layanan 112 dengan Operator tujuh, silakan sebutkan kondisi darurat Anda.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "SPEAKING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "REKAMAN ASLI • KANAL 112",
+        "signalStrength": "STRONG"
+      }
+    },
+    {
+      "id": "scene-3",
+      "startSec": 12,
+      "endSec": 21,
+      "speaker": "CALLER",
+      "speakerLabel": "BUDI (INSPEKTUR KARGO)",
+      "narrationText": "Dari balik tumpukan peti kemas Gudang C-empat, Budi berbisik ketakutan setelah memergoki bongkar muat gelap.",
+      "highlightWords": ["peti", "kemas", "ketakutan", "bongkar", "muat"],
+      "dialogBoxText": "\"Mas, kontainer SL-409 dari kapal Sinar Laut bukan alat medis! Isinya penuh peti senjata api dan peledak!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "CALLER",
+        "actionState": "PANIC",
+        "miniHud": "WAVEFORM",
+        "subtitle": "GUDANG C-04 • DERMAGA 9",
+        "signalStrength": "WEAK"
+      }
+    },
+    {
+      "id": "scene-4",
+      "startSec": 21,
+      "endSec": 29,
+      "speaker": "NARRATOR",
+      "speakerLabel": "PELACAK PELABUHAN",
+      "narrationText": "Radar satelit mengunci titik Budi di dermaga paling ujung. Seketika terdengar suara tembakan peringatan membelah malam.",
+      "highlightWords": ["Radar", "dermaga", "tembakan", "peringatan"],
+      "visualType": "CITY_MAP",
+      "visualPayload": {
+        "coordinates": "-7.2041° S, 112.7318° E",
+        "subtitle": "DERMAGA 9 • GUDANG KONTAINER C-04",
+        "signalStrength": "CRITICAL",
+        "mapRouteActive": false
+      },
+      "sfx": "ALERT_BEEP"
+    },
+    {
+      "id": "scene-5",
+      "startSec": 29,
+      "endSec": 38,
+      "speaker": "THREAT",
+      "speakerLabel": "SINDIKAT DERMAGA 9",
+      "narrationText": "Pria bersenjata menyisir lorong kontainer dengan senter. Budi tidak punya jalan keluar.",
+      "highlightWords": ["bersenjata", "kontainer", "tidak", "jalan", "keluar"],
+      "dialogBoxText": "\"Cari petugas pelabuhan itu! Jangan sampai dia sempat melapor ke luar!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "THREAT",
+        "actionState": "APPROACHING",
+        "miniHud": "FLOORPLAN",
+        "title": "KONTAINER SL-409",
+        "subtitle": "TARGET TERKEPUNG DI GUDANG C-04",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "HEARTBEAT"
+    },
+    {
+      "id": "scene-6",
+      "startSec": 38,
+      "endSec": 47,
+      "speaker": "NARRATOR",
+      "speakerLabel": "PROTOKOL OPERASI",
+      "narrationText": "Saat panggilan terputus oleh tembakan, operator wajib mengunci koordinat terakhir dan langsung mengerahkan patroli terdekat.",
+      "highlightWords": ["mengunci", "koordinat", "mengerahkan", "patroli"],
+      "visualType": "LESSON_CARD",
+      "visualPayload": {
+        "lessonNumber": "PRINSIP 112 #03",
+        "lessonTitle": "ESKALASI KOORDINAT TERAKHIR",
+        "lessonBody": "Jika pelapor terputus di tengah ancaman bersenjata, segera kirim unit taktis ke titik GPS terakhir tanpa menunggu konfirmasi ulang.",
+        "signalStrength": "CRITICAL"
+      }
+    },
+    {
+      "id": "scene-7",
+      "startSec": 47,
+      "endSec": 55,
+      "speaker": "OPERATOR",
+      "speakerLabel": "RAKA (OPERATOR #07 • 2021)",
+      "narrationText": "Tanganmu hampir menekan tombol kirim patroli, tapi Komandan Danu tiba-tiba memutus saluran konsolmu secara paksa.",
+      "highlightWords": ["tombol", "patroli", "Komandan", "Danu", "memutus"],
+      "dialogBoxText": "\"Lepas konsolnya, Raka! Ini hanya gangguan sinyal. Aktifkan Protokol Kelabu dan segel kasetnya!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "PANIC",
+        "miniHud": "RADAR",
+        "subtitle": "OVERRIDE OTORITAS • KOMANDAN DANU",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "STATIC_HT"
+    },
+    {
+      "id": "scene-8",
+      "startSec": 55,
+      "endSec": 63,
+      "speaker": "NARRATOR",
+      "speakerLabel": "LAPORAN KEHILANGAN 2021",
+      "narrationText": "Karena tidak ada patroli yang datang, Budi ditangkap malam itu dan dinyatakan hilang di laut. Lima tahun berlalu, Sari baru menemukan catatannya.",
+      "highlightWords": ["tidak", "patroli", "ditangkap", "hilang", "Sari"],
+      "visualType": "WAVEFORM",
+      "visualPayload": {
+        "title": "STATUS: HILANG (14 NOV 2021)",
+        "subtitle": "REKAMAN ASLI DISEGEL DI LOKER 09",
+        "signalStrength": "CRITICAL"
+      }
+    },
+    {
+      "id": "scene-9",
+      "startSec": 63,
+      "endSec": 73,
+      "speaker": "THREAT",
+      "speakerLabel": "PERINGATAN SISTEM PUSAT",
+      "narrationText": "Kembali ke masa sekarang. Begitu kamu memutar salinan file ini, layar konsolmu langsung terkunci dari jarak jauh.",
+      "highlightWords": ["memutar", "salinan", "konsolmu", "terkunci"],
+      "dialogBoxText": "\"AKSES OPERATOR #07 DIBLOKIR. AUTO-PURGE SERVER: 10 MENIT LAGI.\"",
+      "visualType": "CLIFFHANGER_CODE",
+      "visualPayload": {
+        "title": "KONSOL DIBLOKIR: DANU",
+        "subtitle": "AUTO-PURGE 02:00 WIB • LANJUT KE PART 4",
+        "codeReveal": "KODE DARURAT // JALUR ANALOG",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "HANGUP"
+    }
+  ]
+}

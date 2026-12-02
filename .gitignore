@@ -1,0 +1,19 @@
+# Dependencies
+node_modules/
+
+# Build & Rendered Outputs
+build/
+out/
+.remotion/
+
+# Environment & Secrets
+.env
+.env.*
+
+# Temporary VO synthesis cache
+public/episodes/*/.tmp-vo/
+
+# OS & Logs
+.DS_Store
+Thumbs.db
+*.log

@@ -1,0 +1,219 @@
+{
+  "episodeId": "ep-001",
+  "caseNumber": "KASUS #001",
+  "locationName": "SEKTOR TIMUR • JL. MELATI",
+  "startTimeClock": "01:14",
+  "episodeThemeColor": "#38BDF8",
+  "audioTrackUrl": "episodes/ep-001/vo.mp3",
+  "bgmTrackUrl": "sfx/dark-ambient-drone.mp3",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "startSec": 0,
+      "endSec": 8.17,
+      "speaker": "NARRATOR",
+      "speakerLabel": "ARSIP 112",
+      "narrationText": "Pukul satu empat belas dini hari. Panggilan masuk ke 112. Tapi dia justru memesan pizza.",
+      "highlightWords": [
+        "112",
+        "memesan",
+        "pizza"
+      ],
+      "visualType": "HOOK_CARD",
+      "visualPayload": {
+        "title": "01:14 WIB",
+        "subtitle": "PANGGILAN DARURAT • PESANAN PIZZA?",
+        "signalStrength": "STRONG"
+      },
+      "sfx": "PHONE_RING"
+    },
+    {
+      "id": "scene-2",
+      "startSec": 8.17,
+      "endSec": 21.2,
+      "speaker": "CALLER",
+      "speakerLabel": "PENELEPON (ID: SARI)",
+      "narrationText": "Suaranya terdengar ceria, tapi napasnya terlalu terburu-buru.",
+      "highlightWords": [
+        "ceria",
+        "terburu-buru"
+      ],
+      "dialogBoxText": "\"Halo, saya mau pesan satu pizza besar. Tolong antar cepat ke Jalan Melati nomor 14.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "CALLER",
+        "actionState": "PANIC",
+        "miniHud": "WAVEFORM",
+        "subtitle": "DETAK JANTUNG TINGGI",
+        "signalStrength": "STRONG"
+      }
+    },
+    {
+      "id": "scene-3",
+      "startSec": 21.2,
+      "endSec": 27.96,
+      "speaker": "OPERATOR",
+      "speakerLabel": "KAMU (OPERATOR #07)",
+      "narrationText": "Layar radar mengunci lokasi. Sistem GPS menunjukkan dia bersembunyi di dalam kamar mandi.",
+      "highlightWords": [
+        "radar",
+        "GPS",
+        "kamar",
+        "mandi"
+      ],
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "TYPING",
+        "miniHud": "RADAR",
+        "coordinates": "-7.2575° S, 112.7521° E",
+        "subtitle": "LOKASI TERKUNCI: JL. MELATI NO. 14",
+        "signalStrength": "WEAK",
+        "mapRouteActive": false
+      },
+      "sfx": "ALERT_BEEP"
+    },
+    {
+      "id": "scene-4",
+      "startSec": 27.96,
+      "endSec": 33.88,
+      "speaker": "THREAT",
+      "speakerLabel": "ANALISA AUDIO LATAR",
+      "narrationText": "Mikrofon menangkap langkah kaki berat dan gesekan logam. Dia tidak sendirian.",
+      "highlightWords": [
+        "langkah",
+        "kaki",
+        "gesekan",
+        "logam",
+        "sendirian"
+      ],
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "THREAT",
+        "actionState": "APPROACHING",
+        "miniHud": "FLOORPLAN",
+        "title": "ANOMALI AUDIO TERDETEKSI",
+        "subtitle": "2 SUMBER SUARA DI DALAM RUANGAN",
+        "signalStrength": "WEAK"
+      },
+      "sfx": "HEARTBEAT"
+    },
+    {
+      "id": "scene-5",
+      "startSec": 33.88,
+      "endSec": 41.38,
+      "speaker": "NARRATOR",
+      "speakerLabel": "PROTOKOL OPERASI",
+      "narrationText": "Saat korban di bawah ancaman, jangan minta dia menjelaskan. Gunakan pertanyaan tertutup ya atau tidak.",
+      "highlightWords": [
+        "ancaman",
+        "pertanyaan",
+        "tertutup",
+        "ya",
+        "tidak"
+      ],
+      "visualType": "LESSON_CARD",
+      "visualPayload": {
+        "lessonNumber": "PRINSIP 112 #01",
+        "lessonTitle": "KODE BAHASA TERSIRAT",
+        "lessonBody": "Alihkan laporan bahaya menjadi pertanyaan pilihan sederhana agar pelaku tidak menyadari korban sedang meminta tolong.",
+        "signalStrength": "WEAK"
+      }
+    },
+    {
+      "id": "scene-6",
+      "startSec": 41.38,
+      "endSec": 51.48,
+      "speaker": "OPERATOR",
+      "speakerLabel": "KAMU (OPERATOR #07)",
+      "narrationText": "Kamu memancing konfirmasi tanpa memicu kecurigaan pelaku di luar pintu.",
+      "highlightWords": [
+        "memancing",
+        "konfirmasi"
+      ],
+      "dialogBoxText": "\"Kalau alamatnya benar dan ada orang bersenjata di rumah Anda, katakan saja ekstra keju.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "SPEAKING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "SALURAN TERENKRIPSI",
+        "signalStrength": "WEAK"
+      }
+    },
+    {
+      "id": "scene-7",
+      "startSec": 51.48,
+      "endSec": 60.72,
+      "speaker": "CALLER",
+      "speakerLabel": "PENELEPON (ID: SARI)",
+      "narrationText": "Hening tiga detik. Lalu suaranya bergetar pelan menjawab kodemu.",
+      "highlightWords": [
+        "Hening",
+        "tiga",
+        "detik",
+        "bergetar"
+      ],
+      "dialogBoxText": "\"Iya Mas... tolong pakai ekstra keju.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "CALLER",
+        "actionState": "SPEAKING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "SINYAL MELEMAH",
+        "signalStrength": "CRITICAL"
+      }
+    },
+    {
+      "id": "scene-8",
+      "startSec": 60.72,
+      "endSec": 72.31,
+      "speaker": "DISPATCH",
+      "speakerLabel": "UNIT PATROLI 04 (SERSAN BIMA)",
+      "narrationText": "Kamu langsung mengirim Unit Patroli 04 tanpa sirine menuju titik koordinat.",
+      "highlightWords": [
+        "Unit",
+        "Patroli",
+        "04",
+        "tanpa",
+        "sirine"
+      ],
+      "dialogBoxText": "\"Unit 04 diterima. Bergerak senyap ke Melati 14, estimasi tiba dua menit.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "DISPATCH",
+        "actionState": "PATROL",
+        "miniHud": "RADAR",
+        "subtitle": "UNIT 04 EN ROUTE • MODE SENYAP",
+        "signalStrength": "CRITICAL",
+        "mapRouteActive": true
+      },
+      "sfx": "STATIC_HT"
+    },
+    {
+      "id": "scene-9",
+      "startSec": 72.31,
+      "endSec": 83.35,
+      "speaker": "THREAT",
+      "speakerLabel": "REKAMAN TERAKHIR • ANOMALI",
+      "narrationText": "Sebelum sambungan terputus, bisikan pria di luar pintu menyebut nomor loker arsip terlarang di kantormu.",
+      "highlightWords": [
+        "terputus",
+        "bisikan",
+        "pria",
+        "loker",
+        "arsip",
+        "terlarang"
+      ],
+      "dialogBoxText": "\"Pastikan barang untuk Loker 09 sudah siap sebelum jam dua.\"",
+      "visualType": "CLIFFHANGER_CODE",
+      "visualPayload": {
+        "title": "KODE TERDETEKSI: LOKER-09",
+        "subtitle": "SAMBUNGAN TERPUTUS • LANJUT KE KASUS #004",
+        "codeReveal": "ARSIP RAHASIA // PROTOKOL KELABU",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "HANGUP"
+    }
+  ]
+}

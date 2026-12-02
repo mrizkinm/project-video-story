@@ -1,0 +1,169 @@
+{
+  "episodeId": "ep-004",
+  "caseNumber": "KASUS #001 • PART 4",
+  "locationName": "PUSAT KENDALI 112 • JALUR CADANGAN",
+  "startTimeClock": "01:49",
+  "episodeThemeColor": "#EF4444",
+  "audioTrackUrl": "episodes/ep-004/vo.mp3",
+  "bgmTrackUrl": "sfx/dark-ambient-drone.mp3",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "startSec": 0,
+      "endSec": 4,
+      "speaker": "NARRATOR",
+      "speakerLabel": "ARSIP 112",
+      "narrationText": "Pukul satu empat sembilan dini hari. Sebelas menit sebelum seluruh bukti tahun dua ribu dua satu dihapus permanen.",
+      "highlightWords": ["Sebelas", "menit", "bukti", "dihapus", "permanen"],
+      "visualType": "HOOK_CARD",
+      "visualPayload": {
+        "title": "01:49 WIB",
+        "subtitle": "AKSES DIBLOKIR • HITUNG MUNDUR 02:00",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "ALERT_BEEP"
+    },
+    {
+      "id": "scene-2",
+      "startSec": 4,
+      "endSec": 12,
+      "speaker": "THREAT",
+      "speakerLabel": "KOMANDAN DANU (SALURAN UTAMA)",
+      "narrationText": "Lebih parah lagi, Komandan Danu memutarbalikkan fakta ke seluruh unit patroli lewat saluran utama kepolisian.",
+      "highlightWords": ["memutarbalikkan", "fakta", "seluruh", "unit"],
+      "dialogBoxText": "\"Semua unit siaga! Operator tujuh membocorkan data arsip rahasia. Tangkap Raka di ruang kendali!\"",
+      "visualType": "WAVEFORM",
+      "visualPayload": {
+        "title": "BROADCAST SALURAN UTAMA",
+        "subtitle": "PERINTAH PENANGKAPAN OPERATOR #07",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "STATIC_HT"
+    },
+    {
+      "id": "scene-3",
+      "startSec": 12,
+      "endSec": 20,
+      "speaker": "OPERATOR",
+      "speakerLabel": "KAMU (OPERATOR #07)",
+      "narrationText": "Kamu mencabut kabel jaringan utama konsol agar Danu tidak bisa melacakmu, lalu menyalakan radio analog darurat.",
+      "highlightWords": ["mencabut", "kabel", "radio", "analog", "darurat"],
+      "dialogBoxText": "\"Unit kosong empat, ini Raka di frekuensi cadangan. Bima, kamu masih bersamaku?\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "TYPING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "FREKUENSI ANALOG TERENKRIPSI",
+        "signalStrength": "WEAK"
+      }
+    },
+    {
+      "id": "scene-4",
+      "startSec": 20,
+      "endSec": 28,
+      "speaker": "DISPATCH",
+      "speakerLabel": "UNIT PATROLI 04 (SERSAN BIMA)",
+      "narrationText": "Sersan Bima membalas dari mobil patroli bersama Sari. Dia percaya padamu setelah melihat langsung Loker sembilan yang dibobol.",
+      "highlightWords": ["Bima", "percaya", "Loker", "sembilan", "dibobol"],
+      "dialogBoxText": "\"Saluran diterima, Raka! Sari ada di mobilku sekarang. Kami tahu Danu yang menjebakmu.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "DISPATCH",
+        "actionState": "SPEAKING",
+        "miniHud": "RADAR",
+        "subtitle": "UNIT 04 • JALUR AMAN TERHUBUNG",
+        "signalStrength": "WEAK",
+        "mapRouteActive": true
+      }
+    },
+    {
+      "id": "scene-5",
+      "startSec": 28,
+      "endSec": 37,
+      "speaker": "NARRATOR",
+      "speakerLabel": "PROTOKOL OPERASI",
+      "narrationText": "Saat saluran utama disusupi orang dalam, gunakan verifikasi jalur terpisah agar perintah palsu tidak menjebak tim lapangan.",
+      "highlightWords": ["saluran", "disusupi", "jalur", "terpisah", "menjebak"],
+      "visualType": "LESSON_CARD",
+      "visualPayload": {
+        "lessonNumber": "PRINSIP 112 #04",
+        "lessonTitle": "OUT-OF-BAND VERIFICATION",
+        "lessonBody": "Gunakan frekuensi cadangan atau kode sandi luring ketika jalur komunikasi utama dicurigai dikendalikan pihak lawan.",
+        "signalStrength": "WEAK"
+      }
+    },
+    {
+      "id": "scene-6",
+      "startSec": 37,
+      "endSec": 45,
+      "speaker": "CALLER",
+      "speakerLabel": "SARI (DI MOBIL PATROLI 04)",
+      "narrationText": "Sari membacakan kode akses server lama yang ditulis almarhum kakaknya di balik sampul buku saku.",
+      "highlightWords": ["kode", "akses", "server", "buku", "saku"],
+      "dialogBoxText": "\"Raka, catat kodenya! Sinar Laut empat nol sembilan, tanggal empat belas sebelas dua satu!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "CALLER",
+        "actionState": "SPEAKING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "DEKRIPSI SERVER CADANGAN",
+        "signalStrength": "STRONG"
+      }
+    },
+    {
+      "id": "scene-7",
+      "startSec": 45,
+      "endSec": 53,
+      "speaker": "OPERATOR",
+      "speakerLabel": "KAMU (OPERATOR #07)",
+      "narrationText": "Rekaman asli suara Budi berhasil kamu selamatkan tepat sebelum server terhapus. Kini tinggal satu masalah: Danu masih menguasai seluruh unit.",
+      "highlightWords": ["Rekaman", "berhasil", "selamatkan", "menguasai"],
+      "dialogBoxText": "\"File aman! Tapi kalau kita serahkan sekarang, Danu bisa kabur. Kita pancing dia keluar.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "SPEAKING",
+        "miniHud": "RADAR",
+        "subtitle": "BUKTI 2021 TERSALIN • 100%",
+        "signalStrength": "STRONG"
+      },
+      "sfx": "ALERT_BEEP"
+    },
+    {
+      "id": "scene-8",
+      "startSec": 53,
+      "endSec": 61,
+      "speaker": "NARRATOR",
+      "speakerLabel": "SISTEM PELACAK PUSAT",
+      "narrationText": "Kamu menyuntikkan sinyal GPS palsu ke peta pusat 112, seolah-olah Sari membawa bukti itu ke Gudang C-empat Dermaga sembilan.",
+      "highlightWords": ["sinyal", "GPS", "palsu", "Dermaga", "sembilan"],
+      "visualType": "CITY_MAP",
+      "visualPayload": {
+        "coordinates": "-7.2041° S, 112.7318° E",
+        "subtitle": "UMPAN GPS AKTIF • DERMAGA 9",
+        "signalStrength": "CRITICAL",
+        "mapRouteActive": true
+      },
+      "sfx": "HEARTBEAT"
+    },
+    {
+      "id": "scene-9",
+      "startSec": 61,
+      "endSec": 70,
+      "speaker": "THREAT",
+      "speakerLabel": "KOMANDAN DANU",
+      "narrationText": "Umpanmu berhasil. Radar menunjukkan Danu langsung memerintahkan tim eksekutornya meluncur menuju Dermaga sembilan.",
+      "highlightWords": ["Umpanmu", "berhasil", "eksekutornya", "Dermaga"],
+      "dialogBoxText": "\"Semua unit menjauh dari Dermaga sembilan! Biar tim khususku yang selesaikan sebelum jam dua!\"",
+      "visualType": "CLIFFHANGER_CODE",
+      "visualPayload": {
+        "title": "TARGET TERPANCING: DERMAGA 9",
+        "subtitle": "PENYERGAPAN DIMULAI • LANJUT KE FINALE",
+        "codeReveal": "OPERASI BALIK // 01:56 WIB",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "HANGUP"
+    }
+  ]
+}

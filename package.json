@@ -1,0 +1,33 @@
+{
+  "name": "arsip-112-engine",
+  "version": "1.0.0",
+  "description": "ARSIP 112: SHIFT MALAM — Modular Storytelling Video Engine (Remotion)",
+  "private": true,
+  "scripts": {
+    "dev": "remotion studio",
+    "build": "remotion bundle",
+    "render:ep1": "remotion render src/index.ts Arsip112 out/ep-001.mp4 --props=./public/episodes/ep-001/config.json",
+    "gen:sfx": "node scripts/generate-sfx.mjs",
+    "gen:vo": "node scripts/generate-vo.mjs",
+    "gen:vo:edge": "node scripts/generate-vo-edge.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "^4.0.242",
+    "@remotion/google-fonts": "^4.0.242",
+    "@remotion/media-utils": "^4.0.242",
+    "@remotion/tailwind": "^4.0.242",
+    "react": "^18.3.1",
+    "react-dom": "^18.3.1",
+    "remotion": "^4.0.242"
+  },
+  "devDependencies": {
+    "@types/react": "^18.3.0",
+    "@types/react-dom": "^18.3.0",
+    "autoprefixer": "^10.4.20",
+    "msedge-tts": "^2.1.1",
+    "postcss": "^8.4.49",
+    "tailwindcss": "^3.4.15",
+    "typescript": "^5.7.2"
+  }
+}

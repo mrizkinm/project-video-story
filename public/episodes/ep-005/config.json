@@ -1,0 +1,173 @@
+{
+  "episodeId": "ep-005",
+  "caseNumber": "KASUS #001 • FINALE",
+  "locationName": "DERMAGA 9 • GUDANG C-04",
+  "startTimeClock": "01:56",
+  "episodeThemeColor": "#22C55E",
+  "audioTrackUrl": "episodes/ep-005/vo.mp3",
+  "bgmTrackUrl": "sfx/dark-ambient-drone.mp3",
+  "scenes": [
+    {
+      "id": "scene-1",
+      "startSec": 0,
+      "endSec": 4,
+      "speaker": "NARRATOR",
+      "speakerLabel": "ARSIP 112 • FINALE",
+      "narrationText": "Pukul satu lima enam dini hari. Empat menit sebelum batas waktu jam dua. Di Gudang C-empat Dermaga sembilan, jebakanmu menunggu.",
+      "highlightWords": ["Empat", "menit", "Dermaga", "sembilan", "jebakanmu"],
+      "visualType": "HOOK_CARD",
+      "visualPayload": {
+        "title": "01:56 WIB",
+        "subtitle": "PENYERGAPAN FINAL • DERMAGA 9",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "ALERT_BEEP"
+    },
+    {
+      "id": "scene-2",
+      "startSec": 4,
+      "endSec": 12,
+      "speaker": "THREAT",
+      "speakerLabel": "KOMANDAN DANU & EKSEKUTOR",
+      "narrationText": "Komandan Danu tiba di dermaga gelap bersama dua eksekutor bersenjata, mengira Sari terjebak sendirian di dalam gudang.",
+      "highlightWords": ["Danu", "eksekutor", "bersenjata", "sendirian"],
+      "dialogBoxText": "\"Bakar gudangnya begitu kalian temukan adiknya Budi. Jangan sisakan apa pun!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "THREAT",
+        "actionState": "APPROACHING",
+        "miniHud": "FLOORPLAN",
+        "title": "SALURAN HT TERBUKA",
+        "subtitle": "TARGET MEMASUKI ZONA PENYERGAPAN",
+        "signalStrength": "CRITICAL"
+      },
+      "sfx": "HEARTBEAT"
+    },
+    {
+      "id": "scene-3",
+      "startSec": 12,
+      "endSec": 20,
+      "speaker": "OPERATOR",
+      "speakerLabel": "KAMU (OPERATOR #07)",
+      "narrationText": "Di ruang kendali, kamu sengaja membiarkan saluran HT Danu terekam penuh di server pusat, lalu memberi aba-aba ke Bima.",
+      "highlightWords": ["terekam", "penuh", "aba-aba", "Bima"],
+      "dialogBoxText": "\"Pengakuan terekam! Unit kosong empat, nyalakan lampu sorot sekarang!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "OPERATOR",
+        "actionState": "SPEAKING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "MEREKAM PENGAKUAN KOMANDAN DANU",
+        "signalStrength": "STRONG"
+      }
+    },
+    {
+      "id": "scene-4",
+      "startSec": 20,
+      "endSec": 29,
+      "speaker": "DISPATCH",
+      "speakerLabel": "UNIT PATROLI 04 (SERSAN BIMA)",
+      "narrationText": "Seketika lampu sorot Sersan Bima dan tim taktis menyala dari segala arah, mengepung Danu dan para eksekutor tanpa celah.",
+      "highlightWords": ["lampu", "sorot", "mengepung", "tanpa", "celah"],
+      "dialogBoxText": "\"Angkat tangan! Kalian sudah terkepung! Danu, semua ucapanmu barusan sudah masuk arsip pusat!\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "DISPATCH",
+        "actionState": "PATROL",
+        "miniHud": "RADAR",
+        "subtitle": "PENYERGAPAN BERHASIL • TARGET TERKEPUNG",
+        "signalStrength": "STRONG",
+        "mapRouteActive": true
+      },
+      "sfx": "STATIC_HT"
+    },
+    {
+      "id": "scene-5",
+      "startSec": 29,
+      "endSec": 37,
+      "speaker": "NARRATOR",
+      "speakerLabel": "PROTOKOL OPERASI",
+      "narrationText": "Bukti suara langsung di saluran terbuka adalah senjata terkuat operator. Satu rekaman yang tepat bisa meruntuhkan konspirasi bertahun-tahun.",
+      "highlightWords": ["Bukti", "suara", "senjata", "terkuat", "meruntuhkan"],
+      "visualType": "LESSON_CARD",
+      "visualPayload": {
+        "lessonNumber": "PRINSIP 112 #05",
+        "lessonTitle": "ARSIP TAK TERBANTAHKAN",
+        "lessonBody": "Amankan rekaman asli di saluran terpisah dan siarkan ke otoritas independen agar bukti tidak bisa dimanipulasi pihak internal.",
+        "signalStrength": "STRONG"
+      }
+    },
+    {
+      "id": "scene-6",
+      "startSec": 37,
+      "endSec": 45,
+      "speaker": "OPERATOR",
+      "speakerLabel": "KAMU (OPERATOR #07)",
+      "narrationText": "Kamu mengirim paket bukti rekaman tahun dua ribu dua satu bersama pengakuan Danu secara serentak ke markas besar kepolisian dan kejaksaan.",
+      "highlightWords": ["mengirim", "paket", "bukti", "kepolisian", "kejaksaan"],
+      "dialogBoxText": "\"Seluruh berkas Protokol Kelabu dan rekaman Budi sudah terkirim ke pusat. Kasus ini resmi dibuka.\"",
+      "visualType": "WAVEFORM",
+      "visualPayload": {
+        "title": "TRANSMISI BUKTI KE PUSAT",
+        "subtitle": "KEPOLISIAN & KEJAKSAAN • TERVERIFIKASI",
+        "signalStrength": "STRONG"
+      },
+      "sfx": "ALERT_BEEP"
+    },
+    {
+      "id": "scene-7",
+      "startSec": 45,
+      "endSec": 53,
+      "speaker": "CALLER",
+      "speakerLabel": "SARI (ADIK BUDI)",
+      "narrationText": "Dari balik mobil patroli, Sari menatap gudang dermaga dengan air mata lega. Lima tahun penantian keluarganya akhirnya terjawab.",
+      "highlightWords": ["air", "mata", "lega", "penantian", "terjawab"],
+      "dialogBoxText": "\"Terima kasih, Mas Raka. Akhirnya kakakku mendapatkan keadilan yang sebenarnya.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "CALLER",
+        "actionState": "SPEAKING",
+        "miniHud": "WAVEFORM",
+        "subtitle": "SAKSI AMAN • KASUS SELESAI",
+        "signalStrength": "STRONG"
+      }
+    },
+    {
+      "id": "scene-8",
+      "startSec": 53,
+      "endSec": 62,
+      "speaker": "DISPATCH",
+      "speakerLabel": "UNIT PATROLI 04 (SERSAN BIMA)",
+      "narrationText": "Pukul dua lewat lima menit. Danu dan sindikat Dermaga sembilan digelandang masuk mobil tahanan. Nama baikmu kembali bersih.",
+      "highlightWords": ["Danu", "sindikat", "digelandang", "bersih"],
+      "dialogBoxText": "\"Kerja bagus malam ini, Operator tujuh. Sisa shift malam aman... untuk sementara.\"",
+      "visualType": "CHARACTER_ACTION",
+      "visualPayload": {
+        "character": "DISPATCH",
+        "actionState": "SPEAKING",
+        "miniHud": "RADAR",
+        "subtitle": "DERMAGA 9 AMAN • TERSANGKA DITAHAN",
+        "signalStrength": "STRONG",
+        "mapRouteActive": false
+      },
+      "sfx": "STATIC_HT"
+    },
+    {
+      "id": "scene-9",
+      "startSec": 62,
+      "endSec": 72,
+      "speaker": "NARRATOR",
+      "speakerLabel": "ARSIP 112 • SHIFT MALAM",
+      "narrationText": "Kasus Loker sembilan resmi ditutup. Tapi malam di Kota Pelabuhan Darmo masih panjang—dan panggilan darurat berikutnya bisa masuk kapan saja.",
+      "highlightWords": ["resmi", "ditutup", "malam", "panjang", "berikutnya"],
+      "visualType": "CLIFFHANGER_CODE",
+      "visualPayload": {
+        "title": "KASUS #001 • DITUTUP",
+        "subtitle": "SAMPAI JUMPA DI KASUS #002",
+        "codeReveal": "ARSIP 112 // STATUS: TUNTAS",
+        "signalStrength": "STRONG"
+      },
+      "sfx": "HANGUP"
+    }
+  ]
+}
